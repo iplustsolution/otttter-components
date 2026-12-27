@@ -1,0 +1,32 @@
+use crate::kit::when::tongue;
+
+pub const KEYS: &str = "online|away|busy|offline|follow|following|star|starred|save|saved|join|going|open|closed|merged|draft|followers|public|private|min|comments|reviews|sold_out|directions|nothing|loading|failed|retry|missing|locked|pin|close|about|and_more|passed|files|target|known|also|unfollow";
+
+const TONGUES: [(&str, &str); 14] = [
+    ("en", "Online|Away|Busy|Offline|Follow|Following|Star|Starred|Save|Saved|Join|Going|Open|Closed|Merged|Draft|followers|Public|Private|{n} min read|comments|reviews|Sold out|Directions|Nothing planned|Loading|This did not load|Try again|There is nothing here any more|Only members can see this|Keep open|Close|About {name}|and {n} more|checks passed|files|Goal|Verified|See also|Unfollow"),
+    ("es", "En línea|Ausente|Ocupado|Desconectado|Seguir|Siguiendo|Destacar|Destacado|Guardar|Guardado|Unirse|Asistiré|Abierto|Cerrado|Fusionado|Borrador|seguidores|Público|Privado|{n} min de lectura|comentarios|reseñas|Agotado|Cómo llegar|Nada previsto|Cargando|No se pudo cargar|Reintentar|Aquí ya no hay nada|Solo los miembros pueden verlo|Mantener abierto|Cerrar|Sobre {name}|y {n} más|pruebas superadas|archivos|Objetivo|Verificado|Ver también|Dejar de seguir"),
+    ("fr", "En ligne|Absent|Occupé|Hors ligne|Suivre|Suivi|Étoiler|Étoilé|Enregistrer|Enregistré|Participer|J'y vais|Ouvert|Fermé|Fusionné|Brouillon|abonnés|Public|Privé|{n} min de lecture|commentaires|avis|Épuisé|Itinéraire|Rien de prévu|Chargement|Échec du chargement|Réessayer|Il n'y a plus rien ici|Réservé aux membres|Garder ouvert|Fermer|À propos de {name}|et {n} autres|tests réussis|fichiers|Objectif|Vérifié|Voir aussi|Ne plus suivre"),
+    ("de", "Online|Abwesend|Beschäftigt|Offline|Folgen|Gefolgt|Merken|Gemerkt|Speichern|Gespeichert|Teilnehmen|Dabei|Offen|Geschlossen|Zusammengeführt|Entwurf|Follower|Öffentlich|Privat|{n} Min. Lesezeit|Kommentare|Bewertungen|Ausverkauft|Route|Nichts geplant|Lädt|Konnte nicht geladen werden|Erneut versuchen|Hier ist nichts mehr|Nur für Mitglieder sichtbar|Offen halten|Schließen|Über {name}|und {n} weitere|Prüfungen bestanden|Dateien|Ziel|Verifiziert|Siehe auch|Entfolgen"),
+    ("it", "Online|Assente|Occupato|Offline|Segui|Segui già|Aggiungi stella|Con stella|Salva|Salvato|Partecipa|Parteciperò|Aperto|Chiuso|Unito|Bozza|follower|Pubblico|Privato|{n} min di lettura|commenti|recensioni|Esaurito|Indicazioni|Niente in programma|Caricamento|Caricamento non riuscito|Riprova|Qui non c'è più nulla|Visibile solo ai membri|Tieni aperto|Chiudi|Informazioni su {name}|e altri {n}|controlli superati|file|Obiettivo|Verificato|Vedi anche|Non seguire più"),
+    ("pt", "Online|Ausente|Ocupado|Offline|Seguir|Seguindo|Favoritar|Favorito|Salvar|Salvo|Participar|Vou|Aberto|Fechado|Mesclado|Rascunho|seguidores|Público|Privado|{n} min de leitura|comentários|avaliações|Esgotado|Rotas|Nada planejado|Carregando|Não foi possível carregar|Tentar de novo|Não há mais nada aqui|Só membros podem ver|Manter aberto|Fechar|Sobre {name}|e mais {n}|verificações aprovadas|arquivos|Meta|Verificado|Veja também|Deixar de seguir"),
+    ("nl", "Online|Afwezig|Bezet|Offline|Volgen|Volgend|Ster geven|Met ster|Bewaren|Bewaard|Meedoen|Ik ga|Open|Gesloten|Samengevoegd|Concept|volgers|Openbaar|Privé|{n} min lezen|reacties|beoordelingen|Uitverkocht|Route|Niets gepland|Laden|Laden is mislukt|Opnieuw|Hier is niets meer|Alleen leden zien dit|Open houden|Sluiten|Over {name}|en nog {n}|controles geslaagd|bestanden|Doel|Geverifieerd|Zie ook|Ontvolgen"),
+    ("tr", "Çevrimiçi|Uzakta|Meşgul|Çevrimdışı|Takip et|Takip ediliyor|Yıldızla|Yıldızlı|Kaydet|Kaydedildi|Katıl|Gidiyorum|Açık|Kapalı|Birleştirildi|Taslak|takipçi|Herkese açık|Özel|{n} dk okuma|yorum|değerlendirme|Tükendi|Yol tarifi|Plan yok|Yükleniyor|Yüklenemedi|Tekrar dene|Burada artık bir şey yok|Yalnızca üyeler görebilir|Açık tut|Kapat|{name} hakkında|ve {n} kişi daha|kontrol geçti|dosya|Hedef|Doğrulanmış|Ayrıca bakın|Takibi bırak"),
+    ("ru", "В сети|Отошёл|Занят|Не в сети|Подписаться|Вы подписаны|В избранное|В избранном|Сохранить|Сохранено|Участвовать|Участвую|Открыто|Закрыто|Слито|Черновик|подписчиков|Публичный|Закрытый|{n} мин чтения|комментариев|отзывов|Нет в наличии|Маршрут|Ничего не запланировано|Загрузка|Не удалось загрузить|Повторить|Здесь больше ничего нет|Доступно только участникам|Не закрывать|Закрыть|О {name}|и ещё {n}|проверок пройдено|файлов|Цель|Подтверждено|См. также|Отписаться"),
+    ("hi", "ऑनलाइन|दूर|व्यस्त|ऑफ़लाइन|फ़ॉलो करें|फ़ॉलो कर रहे हैं|तारा दें|तारांकित|सहेजें|सहेजा गया|शामिल हों|जा रहे हैं|खुला|बंद|मर्ज हुआ|ड्राफ़्ट|फ़ॉलोअर|सार्वजनिक|निजी|{n} मिनट|टिप्पणियाँ|समीक्षाएँ|बिक गया|रास्ता|कुछ तय नहीं|लोड हो रहा है|लोड नहीं हो सका|फिर कोशिश करें|यहाँ अब कुछ नहीं है|केवल सदस्य देख सकते हैं|खुला रखें|बंद करें|{name} के बारे में|और {n} अन्य|जाँचें सफल|फ़ाइलें|लक्ष्य|सत्यापित|यह भी देखें|अनफ़ॉलो करें"),
+    ("ar", "متصل|بعيد|مشغول|غير متصل|متابعة|تتابعه|إضافة نجمة|مميز بنجمة|حفظ|محفوظ|انضمام|سأحضر|مفتوح|مغلق|مدمج|مسودة|متابع|عام|خاص|قراءة {n} د|تعليقات|تقييمات|نفد|الاتجاهات|لا شيء مخطط|جارٍ التحميل|تعذر التحميل|إعادة المحاولة|لم يعد هنا شيء|للأعضاء فقط|إبقاء مفتوحًا|إغلاق|حول {name}|و{n} آخرون|فحوص ناجحة|ملفات|الهدف|موثّق|انظر أيضًا|إلغاء المتابعة"),
+    ("ja", "オンライン|離席中|取り込み中|オフライン|フォロー|フォロー中|スターを付ける|スター済み|保存|保存済み|参加|参加予定|オープン|クローズ|マージ済み|下書き|フォロワー|公開|非公開|{n}分で読めます|件のコメント|件のレビュー|売り切れ|経路|予定なし|読み込み中|読み込めませんでした|再試行|ここにはもう何もありません|メンバーのみ閲覧できます|開いたままにする|閉じる|{name}について|ほか{n}人|件のチェック合格|ファイル|目標|認証済み|関連項目|フォロー解除"),
+    ("zh", "在线|离开|忙碌|离线|关注|已关注|加星|已加星|收藏|已收藏|参加|已参加|开放|已关闭|已合并|草稿|关注者|公开|私有|阅读约 {n} 分钟|条评论|条评价|已售罄|路线|暂无安排|加载中|加载失败|重试|这里已经没有内容|仅成员可见|保持打开|关闭|关于{name}|还有 {n} 人|项检查通过|个文件|目标|已认证|另见|取消关注"),
+    ("ko", "온라인|자리 비움|바쁨|오프라인|팔로우|팔로잉|별 주기|별 표시됨|저장|저장됨|참여|참석|열림|닫힘|병합됨|초안|팔로워|공개|비공개|읽는 데 {n}분|댓글|리뷰|품절|길찾기|일정 없음|불러오는 중|불러오지 못했습니다|다시 시도|더 이상 내용이 없습니다|멤버만 볼 수 있습니다|열어 두기|닫기|{name} 정보|외 {n}명|검사 통과|파일|목표|인증됨|함께 보기|언팔로우"),
+];
+
+pub fn say(lang: Option<&str>, key: &str) -> &'static str {
+    let at = KEYS.split('|').position(|known| known == key).unwrap_or(0);
+    let code = tongue(lang).code;
+    let find = |code: &str| TONGUES.iter().find(|(known, _)| *known == code);
+    let (_, words) = find(code).or_else(|| find(code.split('-').next().unwrap_or(code))).unwrap_or(&TONGUES[0]);
+    words.split('|').nth(at).unwrap_or_default()
+}
+
+pub fn counts() -> Vec<(&'static str, usize)> {
+    std::iter::once(("keys", KEYS.split('|').count())).chain(TONGUES.iter().map(|(code, words)| (*code, words.split('|').count()))).collect()
+}

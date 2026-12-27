@@ -1,0 +1,19 @@
+[package]
+name = "otttter-components-check"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Renders every otttter-components macro on the real framework and checks the HTML."
+
+[workspace]
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+otttter = { package = "otttter-dom", path = "../../../otttter/otttter/dom" }
+otttter-components = { path = ".." }
+otttter-reactivity = { path = "../../../otttter/otttter/reactivity" }
+
+[lints.rust]
+unsafe_code = "forbid"
