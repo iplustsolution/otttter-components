@@ -52,9 +52,9 @@ pub const SKIN_NAMES: [&str; 6] = ["glass", "neon", "terminal", "paper", "clay",
 
 pub fn panel_css(cols: bool, sheet: bool, deep: bool, skin: Option<&str>) -> String {
     let skin = SKINS.iter().find(|(name, _)| Some(*name) == skin).map_or("", |(_, css)| css);
-    [LIST, PANEL, if cols { COLS } else { "" }, if sheet { SHEET } else { "" }, if deep { FLY } else { "" }, skin].concat()
+    crate::kit::tick::themed(&[LIST, PANEL, if cols { COLS } else { "" }, if sheet { SHEET } else { "" }, if deep { FLY } else { "" }, skin].concat())
 }
 
 pub fn fly_css() -> String {
-    [LIST, FLY, GUEST].concat()
+    crate::kit::tick::themed(&[LIST, FLY, GUEST].concat())
 }

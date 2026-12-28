@@ -237,8 +237,8 @@ pub type Seal<'a, N> = &'a dyn Fn(String, String, Vec<Rc<KanbanCard>>, &dyn Fn()
 #[macro_export]
 macro_rules! __kanban_given {
     ($v:expr) => {{
-        use $crate::kit::kanban::item::{AsCards as _, AsRows as _};
-        (&$crate::kit::kanban::item::Given::new($v)).cards()
+        use $crate::kit::kanban::item::{AsCards as _, AsLazy as _, AsRows as _};
+        (&&$crate::kit::kanban::item::Given::new($v)).cards()
     }};
 }
 

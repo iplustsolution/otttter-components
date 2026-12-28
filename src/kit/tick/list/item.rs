@@ -1,5 +1,6 @@
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
+use std::ops::Deref;
 
 use crate::{icons, Color, Num, Strs, Visual};
 
@@ -357,7 +358,7 @@ pub trait AsRows {
     fn rows(&self) -> ListRows;
 }
 
-impl<T: Into<ListRows>> AsRows for Given<T> {
+impl<T: Into<ListRows>> AsRows for &Given<T> {
     fn rows(&self) -> ListRows {
         self.0.take().map(Into::into).unwrap_or_default()
     }
@@ -367,9 +368,22 @@ pub trait AsTitles {
     fn rows(&self) -> ListRows;
 }
 
-impl<T: Into<Strs>> AsTitles for &Given<T> {
+impl<T: Into<Strs>> AsTitles for &&Given<T> {
     fn rows(&self) -> ListRows {
         self.0.take().map(|given| ListRows::from(given.into())).unwrap_or_default()
+    }
+}
+
+pub trait AsLazy {
+    fn rows(&self) -> ListRows;
+}
+
+impl<T: Deref> AsLazy for Given<T>
+where
+    for<'a> ListRows: From<&'a T::Target>,
+{
+    fn rows(&self) -> ListRows {
+        self.0.take().map(|given| ListRows::from(&*given)).unwrap_or_default()
     }
 }
 

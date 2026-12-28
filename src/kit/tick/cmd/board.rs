@@ -272,9 +272,9 @@ impl Scene<'_> {
             }
         }
         let mut groups: Vec<(&str, Vec<Find>)> = Vec::new();
-        for at in 0..self.rows.len() {
+        for (at, row) in self.rows.iter().enumerate() {
             if let Some(find) = take(at) {
-                let name = self.rows[at].group.as_deref().unwrap_or_default();
+                let name = row.group.as_deref().unwrap_or_default();
                 match groups.iter_mut().find(|(known, _)| *known == name) {
                     Some((_, finds)) => finds.push(find),
                     None => groups.push((name, vec![find])),

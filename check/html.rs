@@ -107,6 +107,10 @@ impl Page {
         std::iter::once(element).chain(self.above(at)).any(|element| element.attr("aria-hidden") == Some("true") || element.has("hidden"))
     }
 
+    pub fn inert(&self, at: usize) -> bool {
+        std::iter::once(&self.elements[at]).chain(self.above(at)).any(|element| element.has("inert"))
+    }
+
     pub fn text(&self, at: usize) -> String {
         let element = &self.elements[at];
         if element.attr("aria-hidden") == Some("true") {

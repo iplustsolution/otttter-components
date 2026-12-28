@@ -48,7 +48,7 @@ fn every_component_that_needs_the_browser_is_named_once() {
     for name in ["password", "copybtn", "upload", "result", "empty"] {
         assert!(declared.iter().any(|(known, _)| known == name), "{name}");
     }
-    for name in ["accordion", "bento", "divider", "gradient", "skeleton"] {
+    for name in ["fold", "bento", "divider", "gradient", "skeleton"] {
         assert!(!declared.iter().any(|(known, _)| known == name), "`{name}` works without the browser");
     }
 }

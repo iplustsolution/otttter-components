@@ -1,5 +1,6 @@
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
+use std::ops::Deref;
 use std::rc::Rc;
 
 use crate::kit::picker::Date;
@@ -347,7 +348,7 @@ pub trait AsCards {
     fn cards(&self) -> KanbanCards;
 }
 
-impl<T: Into<KanbanCards>> AsCards for Given<T> {
+impl<T: Into<KanbanCards>> AsCards for &Given<T> {
     fn cards(&self) -> KanbanCards {
         self.0.take().map(Into::into).unwrap_or_default()
     }
@@ -357,9 +358,22 @@ pub trait AsRows {
     fn cards(&self) -> KanbanCards;
 }
 
-impl<T: Into<Rows>> AsRows for &Given<T> {
+impl<T: Into<Rows>> AsRows for &&Given<T> {
     fn cards(&self) -> KanbanCards {
         self.0.take().map(|given| KanbanCards::from(given.into())).unwrap_or_default()
+    }
+}
+
+pub trait AsLazy {
+    fn cards(&self) -> KanbanCards;
+}
+
+impl<T: Deref> AsLazy for Given<T>
+where
+    for<'a> KanbanCards: From<&'a T::Target>,
+{
+    fn cards(&self) -> KanbanCards {
+        self.0.take().map(|given| KanbanCards::from(&*given)).unwrap_or_default()
     }
 }
 

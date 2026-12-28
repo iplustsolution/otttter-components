@@ -1,5 +1,5 @@
 use crate::kit::{cx, MUTED};
-use crate::{Color, Variant};
+use crate::Variant;
 
 pub const COPY: &str = "group/copy inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg opacity-60 transition hover:bg-current/10 hover:opacity-100 data-[on=true]:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 [&_svg]:size-4";
 pub const COPY_ICON: &str = "inline-flex group-data-[on=true]/copy:hidden";
@@ -163,7 +163,7 @@ macro_rules! __foot {
 #[macro_export]
 macro_rules! __foot_sample {
     ($p:ident $sheet:ident) => {
-        (!$sheet.cut).then(|| span![hidden: true, aria-hidden: "true", span![class: $crate::kit::data::pager_sample(&$p.look)]])
+        (!$sheet.cut).then(|| span![hidden: true, aria-hidden: "true", span![class: $crate::kit::data::pager_sample()]])
     };
 }
 
@@ -204,18 +204,8 @@ pub fn code_accent(look: &crate::Look) -> &'static str {
     }
 }
 
-pub fn pager_sample(look: &crate::Look) -> String {
-    let look = crate::Look { color: Some(look.color_or(Color::Primary)), size: look.size, ..crate::Look::default() };
-    let pager = crate::kit::Pager::<()> { look, ..Default::default() };
-    cx(&[
-        FOOT,
-        FOOT_TEXT,
-        MUTED,
-        &pager.item_classes(),
-        pager.gap_class(),
-        pager.row_class(),
-        "max-w-full hidden items-center gap-1 sm:flex sm:hidden px-2 text-sm font-semibold text-stone-500 dark:text-stone-400 text-stone-950 dark:text-white pr-1 pl-1 sm:inline",
-    ])
+pub fn pager_sample() -> String {
+    cx(&[FOOT, FOOT_TEXT, MUTED, crate::kit::tick::OUTER])
 }
 
 use crate::Num;

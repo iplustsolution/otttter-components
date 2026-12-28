@@ -18,7 +18,7 @@ pub use item::{listrow, merge, named, rowact, FromRows, Given, GroupNotes, ListM
 pub use live::{Deed, Kit, Mood};
 
 pub mod read {
-    pub use super::item::{AsRow, AsRows, AsTitle, AsTitles};
+    pub use super::item::{AsLazy, AsRow, AsRows, AsTitle, AsTitles};
 }
 
 pub type RowTell = Rc<dyn Fn(String, String)>;
@@ -208,7 +208,7 @@ impl<N> Listing<N> {
     }
 
     pub fn pager_classes(&self) -> String {
-        pager_sample(&self.look)
+        pager_sample()
     }
 
     pub fn far_class(&self, total: usize) -> &'static str {
@@ -428,7 +428,7 @@ macro_rules! __listing_rows {
 macro_rules! __listing_given {
     ($v:expr) => {{
         use $crate::kit::list::read::*;
-        (&$crate::kit::list::Given::new($v)).rows()
+        (&&$crate::kit::list::Given::new($v)).rows()
     }};
 }
 

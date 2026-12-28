@@ -2638,6 +2638,384 @@ in the page: there a parent with `overflow: hidden` can cut it when anchor posit
 | Words | `label:`, `lang:` (15 languages) |
 | Classes | `class:` `card_class:` |
 
+## Navbars
+
+```rust
+navbar!(brand: "Acme", sticky, glass, navlink!("Docs", "/docs"), navlink!("Blog", "/blog"), end: btn!("Sign in", sm))
+navbar!(brand: "Acme", floating, hover, items: [
+    navlist("Products", [navset("Build", [navitem("Editor", "/editor").text("Write together")]), navset("Run", [("Hosting", "/hosting")])])
+        .promo(navpromo("Version 3", "Twice as fast.", "/v3")).foot("All products", "/products"),
+    navitem("Pricing", "/pricing").badge("New"),
+])
+navbar!(brand: "Fjord", over, on_dark, shrink, center, items: [("Cabins", "/cabins"), ("Boats", "/boats")])
+navbar!(brand: "Maple", drawer, navmenu!("Learn", cols: 2, navlink!("Guides", "/guides", text: "Step by step"), foot: a![href: "/learn", "All"]))
+```
+
+The links are drawn once: a row on wide screens, a panel, a drawer or a full page menu on phones. Menus are `details` elements, so
+they open, close and unfold without WebAssembly, and close when the visitor moves to another page. `bind:` `onpick:` `hide` `keys`
+`closable` and `remember:` need WebAssembly; Escape closes a menu only with `keys`. An address such as `javascript:` is refused.
+
+The gliding mark needs anchor positioning and `over`, `island`, `shrink` and `progress` need scroll animations. Without them the current
+link keeps its own background, and an `over` bar is painted from the start.
+
+| `navbar!` | Words and settings |
+| :--- | :--- |
+| Content | `brand:` `home:` `items:` `end:` `tools:` `search:` `notice:` `notice_href:` `skip:` |
+| Items | `navitem` `navlist` `navset` `navpromo`, `.icon` `.text` `.badge` `.id` `.current` `.disabled` `.external` `.cols` `.promo` `.foot` |
+| Scrolling | `sticky` `hide` `over` `on_dark` `island` `shrink` `progress`, `page:` and `height:` for an area of its own |
+| Place | `center` `split` `right` `tiers`, `floating` `wide` |
+| Current link | from the address, `current:` `bind:` `spy`, `mark:` with `pill` `box` `line` `top` `glow` `dot` `none` |
+| Phones | `collapse:` with `sm` `md` `lg` `xl` `always` `never`, `drawer` `full` |
+| Menus | `hover`, `keys` |
+| Tells you | `onpick:` `onclose:` |
+| Strip | `closable` `remember:` |
+| Look | `solid` `soft` `outline` `ghost` `gradient` `glass` `dashed` `shadow`, `glow` `neon` `aurora` `holo` `clay` `raised` `cyber` `crystal` `terminal` `sketch`, `beam`, `xs` to `xl` |
+| Words | `label:`, `lang:` (15 languages) |
+| Classes | `class:` `links_class:` `menu_class:` `notice_class:` |
+## Sidebars
+
+```rust
+sidebar!(title: "Docs", navgroup!("Start", navlink!("Install", "/docs/install")), navlink!("Pages", "/docs/pages"))
+sidebar!(brand: "Acme", collapse, shadow, user: "Ada Lovelace", items: [
+    sideitem("Home").href("/").icon(icons::layout_dashboard()),
+    sideitem("Projects").icon(icons::folder()).rows([("Website", "/web"), ("App", "/app")]),
+    sidegroup("Team", [sideitem("Ada").avatar().dot("green"), sideitem("Alan").avatar()]).collapsible(),
+])
+sidebar!(search, pins, resize, collapse, recent: 3, hotkey: "mod+b", find_key: "/", remember: "side", items: rows())
+sidebar!(dual, items: [sideitem("Work").icon(icons::folder()).rows([("Board", "/board"), ("Plan", "/plan")])])
+```
+
+From 768px up it stands beside your page. On a phone it folds under a menu button, or opens as a `drawer` or a `sheet`. The
+page's own address marks the current link. The branch it is in opens by itself when you give `current:`, or when the sidebar
+runs in the browser. `collapse` shrinks it to icons, each with a tooltip or a flying list of what is inside.
+
+Links, branches, collapsing, the phone menu and both menus work with no WebAssembly; search,
+favourites, recent, resizing, shortcuts, `remember:` and callbacks need it, and only a sidebar that uses one of them loads it.
+
+Leaving out a link, `disabled` and `locked` are not permissions: the server must check who may open a page.
+
+| | Words and settings |
+| :--- | :--- |
+| Rows | `navlink!` and `navgroup!` as children, `items:` and `last:` (at the bottom) with `sideitem` `sidegroup` `sideline`, a plain text, or `("Name", "/address")` |
+| `sideitem` | `.href` `.id` `.icon` `.photo` `.avatar` `.text` `.badge` `.count` `.keys` `.color` `.dot` `.pulse` `.meter` `.fresh` `.external` `.disabled` `.locked` `.active` `.words` (more to search for) |
+| Inside a row | `.rows` `.open`, `.action` (tells `onaction:`) `.action_link` |
+| `sidegroup` | `.collapsible` `.closed` `.limit` `.icon` `.badge` `.action` |
+| Head and foot | `brand:` `brand_text:` `logo:` `home:`, `spaces:` `space:`, `user:` `user_text:` `user_photo:` `user_href:` `user_menu:`, your own in `head:` `foot:` |
+| Width | `collapse` `mini` `rail` `peek` `collapsed:` (a `State<bool>`), `resize` `width:` `min:` `max:` |
+| Finding | `search` `placeholder:` `empty:`, `pins` `pinned:`, `recent:` |
+| Keys | `hotkey:` collapses, `find_key:` searches |
+| Place | `sticky` `tall` `right` `floating` `inset`, `dual` (icons and a panel), `drawer` `sheet` on phones |
+| Look | `edge`, `soft` `outline` `shadow` `glass` `solid` `gradient`, `aurora` `neon` `clay` `paper` `terminal`, colors, `xs` to `xl`, corners |
+| Tells you | `onpick:` `onaction:` `onspace:` `oncollapse:` `onresize:` `onpins:` |
+| More | `current:` `remember:` `loading` `label:` `lang:` (15 languages), `class:` `list_class:` `item_class:` `menu_class:` |
+| `navgroup!` | `collapsible` `closed` `icon:` `badge:` `action:` `limit:` `more:` `less:` `title_class:` |
+## Bottom navigation
+
+```rust
+tabbar!(navlink!("Home", "/", icon: icons::house()), navlink!("Search", "/search", icon: icons::search()))
+tabbar!(primary, floating, hide, items: [("Home", "/", icons::house()), ("Orders", "/orders", icons::package()), ("Me", "/me", icons::user())])
+tabbar!(violet, bind: tab, action: tabitem("Create").icon(icons::plus()), actions: [tabitem("Photo").icon(icons::camera()).href("/new/photo"), tabitem("Note").icon(icons::pencil()).run(move || note())],
+    items: [tabitem("Home").icon(icons::house()), tabitem("Chat").icon(icons::message_circle()).badge(12).says("12 unread")])
+tabbar!(dock, items: [tabitem("Mail").icon(icons::mail()).color("sky").badge(3), tabitem("Photos").icon(icons::image()).color("rose")])
+```
+
+One mark glides from tab to tab. Links find the current page from the address by themselves; tabs without an address follow `bind:`
+(`usize`, `String`, or an `Option` of them). The bar, the sheet and the action fan are links, buttons and the browser's own popover,
+so they work before the page is live. It shows on phones only, unless you add `always`, `dock` or `rail`.
+
+| | Words and settings |
+| :--- | :--- |
+| Tabs | `navlink!` children, or `items:` from `tabitem`, a name, `(name, address)` or `(name, address, icon)` |
+| `tabitem(name)` | `.id` `.href` `.external` `.icon` `.on_icon` (when current) `.badge` (over 99 is `99+`, 0 is hidden) `.dot` `.says` (for screen readers) `.avatar` `.photo` `.color` `.progress` `.loading` `.disabled` `.why` `.active` `.run` `.hold` `.hint` |
+| Place | `floating`, `dock` (grows under the pointer), `rail` (a side bar from 768px), `always` |
+| The mark | `mark:` `pill` `fill` `line` `dot` `beam` `swell` `none`, `animate:` `pop` `hop` `tilt` `flip` `none`, `labels:` `all` `active` `beside` `none` |
+| More room | `action:` with `actions:` (up to five fan out, more make a grid), `max:` with `more:` (the rest go into a sheet), `beside:` one round button next to the bar, `above:` anything on top of the tabs |
+| Behaviour | `hide` or `shrink` while scrolling down, `away:` to do it yourself, `typing` steps aside for the phone keyboard, `hold` turns on the menus of `.hold`, `numbers` for Alt+1 to 9, `to_top`, `haptic`, `sound` |
+| Answers | `bind:` `onpick:` (the id) `remember:` (only for tabs without an address) |
+| Look | colors, `xs` to `xl`, corners, `solid` `gradient` `soft` `outline` `ghost`, `glow` `neon` `aurora` `clay` `raised` `crystal` `terminal` |
+| Words and classes | `label:` `lang:` (15 languages), `class:` `list_class:` `item_class:` |
+
+Leave room at the end of the page (`pb-20 md:pb-0`), so that the bar never covers the last lines.
+
+## Tabs
+
+```rust
+tabs!(labels: ["Overview", "Settings"], p!["What it is."], p!["How to set it up."])
+tabs!(boxed, violet, animate: "slide", swipe, remember: "mail", items: [
+    tabitem("Inbox").icon(icons::inbox()).badge(3), tabitem("Sent").icon(icons::send()), tabitem("Trash").why("Admins only"),
+], p!["Three new."], p!["All sent."], p!["Empty."])
+tabs!(folder, closable, bind: open, items: files, onclose: move |id| shut(id), onadd: move || add(), {panels})
+tabs!(label: "Account", items: [tabitem("Profile").href("/me"), tabitem("Billing").href("/billing")])
+```
+
+One mark glides from tab to tab. Each tab is a hidden radio button, so tabs switch before the page is live, and without WebAssembly
+when no live setting is used. Tabs with an address are links, and find the current page by themselves.
+
+| | Words and settings |
+| :--- | :--- |
+| Tabs | `labels:`, or `items:` from `tabitem`: `.icon` `.on_icon` `.badge` `.dot` `.hint` `.avatar` `.photo` `.color` `.progress` `.loading` `.disabled` `.why` `.href` `.run` |
+| Style | `line` `pills` `boxed` `folder`, `outline` `dashed` `glass` `gradient` `ghost`, and `glow` `neon` `aurora` `clay` `raised` `crystal` `terminal` |
+| The mark | `mark:` `fill` `line` `dot` `beam` `none` |
+| Panels | `animate:` `fade` `slide` `rise` `zoom` `blur` `flip` `wipe` `none`, `steady` keeps the height of the tallest panel |
+| Place | `vertical`, `side:` `left` `right` `bottom`, `align:` `center` `end`, `full`, `wrap`, `sticky`, `arrows` |
+| Words on the tabs | `icons` (icons only), `compact` (only the open tab shows its words), `stacked` (icon on top) |
+| Live | `swipe`, `numbers` for Alt+1 to 9, `autoplay:` seconds, `remember:` a name, `address:` a name in the web address, `haptic`, `sound` |
+| Open and close | `closable` with `onclose:` (the id), `onadd:` with `add:` its label |
+| Answers | `bind:` (`usize`, `String`, or an `Option` of them), `onpick:` (the id), `value:` the tab open at first |
+| Around | `start:` and `end:` anything beside the tabs |
+| Words and classes | `label:` `lang:` (15 languages), `class:` `list_class:` `tab_class:` `panel_class:` |
+
+## Accordions
+
+```rust
+accordion!(fold!("What is otttter?", text: "A Rust web framework."), fold!("Is it free?", open, p!["Yes."]))
+accordion!(single, value: 0, items: [("Is it free?", "Yes."), ("Does it scale?", "Yes.")])
+accordion!(search, expand, title: "Help", level: 3, anchors, schema, items: questions)
+accordion!(checklist, remember: "setup", items: [foldrow("Add a photo").id("photo").note("1 minute").text("Show your face.")])
+accordion!(numbered, items: [foldrow("Install").rows([("On a Mac", "One line."), ("On Windows", "One line.")])])
+accordion!(single, bind: at, items: steps)
+```
+
+Sections are the browser's own `<details>`: they open, close and move smoothly before the page is live, the browser's find in
+page opens them, and a link to an `id` under `anchors` opens the right one. Only search, `expand`, `arrows`, `checklist`,
+`helpful`, `show:`, `remember:`, `bind:` and the callbacks need WebAssembly.
+
+An accordion with one of those keeps a state: in a loop or an `if`, put it in a component of its own. `remember:` writes the ids
+of the open and finished sections to this browser, so do not put anything secret in an id.
+
+| | Words and settings |
+| :--- | :--- |
+| Sections | `fold!` with content or `text:`, or `items:` with pairs, `foldrow` and `foldtitle` |
+| A section | `note:` `icon:` `badge:` `end:` `picture:` `alt:` `actions:` `mark:` `value:` `group:` `open` `disabled` `why:` `busy` `anchor`; the same as methods on `foldrow`, and `.rows([…])` for sections inside |
+| What is open | `single`, `value:`, `bind:` (`Option<usize>`, `Option<String>`, `String`, `Vec<String>`), `open:` on one `fold!`, `change:` `onopen:` `remember:` |
+| Tools | `search` `placeholder:` `expand` `arrows` `show:` `helpful` `vote:` `thanks:` `onvote:` |
+| Steps | `checklist` `done:` `ondone:`, `numbered` `numbers:` (`1` `01` `a` `A` `i` `I`), `timeline` |
+| Layout | `separate` `lift` `flush` `columns:` `stage` `bar` `tiles` `left` `sticky` `peek`, `mark:` (`chevron` `plus` `cross` `caret` `arrow` `none`) |
+| Skins | `neon` `aurora` `clay` `crystal` `terminal` `paper` |
+| For readers and search | `title:` `text:` `label:` `level:` `anchors` `schema` `lang:` (15 languages) |
+| States | `loading:` `empty:` |
+| Classes | `class:` `item_class:` `title_class:`; on a fold also `summary_class:` `body_class:` `icon_class:` |
+## Breadcrumbs
+
+```rust
+crumbs!(items: ["Home", "Docs", "Button"], hrefs: ["/", "/docs"])
+crumbs!(path: "/docs/ui/date-picker", names: [("ui", "Components")], home, seo)
+crumbs!(items: [
+    crumb("Acme").avatar("").menu([crumb("Acme"), crumb("Birch").href("/birch")]),
+    crumb("Website").href("/web").icon(icons::folder()),
+    crumb("Reports").badge(4),
+], slash, raised)
+crumbs!(items: folders.get(), max: 3, onpick: move |name: String| open(name))
+```
+
+The last level is the current page. With more than three levels, phones show the first, a menu and the last; `max:` does the same
+everywhere. A level with `.menu(…)` opens the pages beside it. Links and menus are HTML and CSS: they work before WebAssembly has
+started. `copy`, `edit`, `here`, `keys` and the callbacks need it. An address such as `javascript:` is refused, and a path typed
+into `edit` never leaves your site.
+
+| `crumbs!` | Words and settings |
+| :--- | :--- |
+| Levels | `items:` with `hrefs:`, `path:`, `here`, `names:`, `link_last` |
+| One level | `crumb("…")` with `.href` `.id` `.icon` `.avatar` `.photo` `.dot` `.badge` `.title` `.disabled` `.menu`, in a menu also `.text` `.on` |
+| Room | `max:` `cut:` `middle` `wrap` `scroll` `fit` `back` `back_only` `full` `sticky` |
+| Marks | `chevron` `slash` `dot` `arrow` `caret` `pipe` `dash`, `sep:` |
+| Look | `home` `icon:` `boxed`, `pills` `ribbon` `metro` `bar`, `neon` `terminal` `aurora` `clay` `crystal`, all looks, colors, sizes and corners |
+| Tools | `copy` `copy:` `edit` `keys` `start:` `end:` |
+| Tells you | `onpick:` `onpath:` |
+| States | `loading` `loading:` |
+| Words | `label:`, `lang:` (15 languages), `seo` |
+| Classes | `class:` `link_class:` `current_class:` `sep_class:` `panel_class:` |
+## Pagination
+
+```rust
+pager!(page: 3, pages: 12, href: "/blog?page=")
+pager!(bind: page, bind_size: rows, sizes: [10, 20, 50], total: 300, range, what: "orders", jump, split)
+pager!(bind: loaded, total: 80, per: 8, infinite, auto: 3, loading: busy.get(), failed: problem.get(), onmore: move || load(), onretry: move || load())
+pager!(cursor, before: page.before, after: page.after, href: "/events?cursor={}")
+pager!(cards, here: "/docs/usage", items: [("Install", "/docs/install"), ("Usage", "/docs/usage"), ("Themes", "/docs/themes")])
+```
+
+Without `bind:` or a callback everything is a real link with `rel="prev"` and `rel="next"`; the size menu and the jump box are plain HTML,
+so they work before WebAssembly has started. Addresses such as `javascript:` are refused. The server must still check the page and the size it
+gets. Changing the size keeps the first row in view. Totals of billions never overflow.
+
+`infinite` uses CSS scroll timelines. Browsers without them show the button. A pager with a setting beyond plain links keeps state,
+so do not put it behind an `if` that changes: hide it instead, or give it `disabled`.
+
+| `pager!` | Words and settings |
+| :--- | :--- |
+| Form | numbers, or `simple` `dots` `progress` `compact` `scrub` `cards` `more` `infinite` `cursor` |
+| How many | `pages:`, or `total:` with `per:`; `siblings:` `ends:` |
+| Where | `bind:` `page:` `href:` with `{}` and `{size}`, `here:`, `items:` with `pageitem(name, address)` |
+| Beside it | `edges` `jump` `hotkey:` `leap` `back` `sizes:` `bind_size:` `range` `what:` `summary:` `named` `prev:` `next:` |
+| Pages | `off:` `marks:` |
+| States | `loading:` `failed:` `disabled:`, `auto:` |
+| Keeps | `address` `param:` `remember:` `top:` |
+| Keys and feel | `keys` (never while someone types) `haptic` `sound` |
+| Tells you | `change:` `onsize:` `onturn:` `onmore:` `onretry:` |
+| Look | `split` `sticky` `full` `spaced`, all looks, and `glow` `neon` `aurora` `holo` `clay` `raised` `cyber` `crystal` `terminal` `sketch` |
+| Words | `label:`, `lang:` (15 languages) |
+| Classes | `class:` `item_class:` |
+## Steps
+
+```rust
+steps!(items: ["Cart", "Shipping", "Pay"], current: 1)
+steps!(vertical, success, current: 2, carrier: icons::truck(),
+    items: [["Ordered", "We have it", "Mon 9:12"], ["Packed", "", "Mon 16:40"], ["On its way", "Leaves the depot", "Tue 8:05"], ["Delivered"]])
+steps!(items: [stepitem("Build").done(), stepitem("Tests").error("2 of 48 failed"), stepitem("Deploy")])
+steps!(items: [stepitem("Account").href("/new"), stepitem("Team").href("/new/team")])
+steps!(wizard, primary, remember: "sign-up", onfinish: move || send(),
+    check: move |step| if step == 0 && name.get().is_empty() { "Write your name first" } else { "" },
+    items: [
+        stepitem("Name").body(field!("Name", bind: name)),
+        stepitem("Team").optional().body(field!("Team", bind: team)),
+        stepitem("Look again").next("Create account").body(p!["All good?"]),
+    ])
+```
+
+`current:` counts from 0; the number of steps means that all are done. `bind:` follows a `State<usize>` instead.
+Without either, the steps read it from the states you give them, or from their links: the step whose `href` is the page
+on screen is the current one, and that needs no WebAssembly.
+
+| `steps!` | Words and settings |
+| :--- | :--- |
+| Layout | a row, `vertical` `inline` `bar` `arrows` `cards` `ring`, `dots`, `scroll`, `boxed` |
+| On phones | `phone:` `"short"` `"ring"` `"vertical"` `"scroll"` `"same"`; long rows become short by themselves |
+| Around it | `title:` `text:` `count` `percent`, minutes left when steps have `.minutes(…)` |
+| Steps | `items:` words, `["title", "text", "time"]` or `stepitem(…)`; `notes:` `times:` `states:` as lists; `carrier:` a picture that travels on the line; `unfold` shows the small steps of all |
+| Moving | `clickable` (any step), `linear` (only as far as you have come), `wizard` (panels with Back and Next) |
+| Wizard | `check:` says what is missing, `wait` leaves the step to you, `loading:` `error:`, `back:` `next:` `skip:` `finish:` `again:` for the words, `thanks:` at the end, `remember:` |
+| Tells you | `change:` `onnext:` `onskip:` `onfinish:` |
+| Looks | any color, `soft` `outline` `ghost` `link` `gradient` `glow` `glass` `raised` `dashed`, `neon` `aurora` `clay` `crystal` `holo` `terminal` `paper`, sizes and corners, `pulse` |
+| Words | `label:` `lang:` (15 languages) |
+| Classes | `class:` `mark_class:` `title_class:` `text_class:` `line_class:` `list_class:` `item_class:` `panel_class:` |
+
+`stepitem("Title")` has `.text` `.time` `.badge` `.icon` `.color` `.href` `.minutes` `.progress(40)` `.steps([…])` `.steps_at(1)`
+`.next("Pay")` `.optional()` `.disabled(true)` `.ready(false)` `.body(…)` and the states `.done()` `.now()` `.error("why")`
+`.warning("why")` `.skipped()` `.loading()` `.state("done")`.
+
+`clickable`, `linear`, `wizard` and `remember:` keep state, so they do not stand inside an `if` or a loop. `remember:` stores the
+step numbers, never what people typed. The check in a wizard helps people; it is not a permission: the server must check again.
+## Tables of contents
+
+```rust
+toc!(items: ["Intro", "Usage"], hrefs: ["#intro", "#usage"])
+toc!(spy, progress, percent, items: [("Install", "#install", 1), ("With cargo", "#cargo", 2)])
+toc!(spy, collapse, markdown: GUIDE)
+toc!(inline, pills, from: &mut post)
+toc!(spy, trail, scroller: "box", minutes: 6, items: chapters)
+toc!(folds, search, share, items: [tocitem("Guides").icon(icons::book_open()), tocitem("Routing").level(2).badge("New")])
+toc!(spy, phone: "bar", offset: 64, items: chapters)
+```
+
+A plain list is links and CSS. `spy` marks the heading being read, from the very first to the very last one. The mark glides along a
+line that steps in with each level. `markdown:` makes the same anchors as `prose!(markdown: …, anchors)`; `from:` reads the headings of a
+`Node` and gives an id to those without one. Rows must be in the order of the page.
+
+`spy`, `folds`, `folded`, `search`, `share`, `keys`, `phone:`, `compact`, `scroller:`, `remember:`, `onpart:` and `onread:` keep state,
+so such a list cannot sit inside an `if` or a loop. `spy` measures up to 150 headings.
+
+| `toc!` | Words and settings |
+| :--- | :--- |
+| Rows | `items:` `hrefs:` `levels:`, `tocitem("…")` with `.href` `.level` `.icon` `.badge` `.minutes` `.disabled`, `markdown:`, `from:` |
+| Where you are | `spy`, `active:`, `bind:`, `of:` an article, `scroller:` a box, `offset:` `line:` |
+| Progress | `progress` `percent` `trail`, `minutes:` `words:` `speed:`, `remember:` |
+| Long lists | `collapse` `folds` `folded` `search` `numbered` `page_size:` |
+| Shapes | `pills` `dots` `minimap` `left` |
+| Place | sticky from 1024px, `inline`, `phone: "bar"` or `"button"`, `compact` |
+| Extras | `share` `top` `keys`, your own children under the list |
+| Tells you | `onpart:` `onread:` `onpick:` |
+| Look | `xs` to `xl`, colors, corners, `soft` `outline` `dashed` `glass` `raised` `glow` `gradient`, `neon` `aurora` `clay` `crystal` |
+| Words | `title:` `label:`, `lang:` (15 languages) |
+| Classes | `class:` `link_class:` `title_class:` `list_class:` `card_class:` |
+## Skip links
+
+```rust
+skiplink!()
+skiplink!("Skip to the posts", to: "posts", offset: 72, smooth)
+skiplink!(items: ["main", "search", "toc", "footer"], center, auto)
+skiplink!(items: [skipto("results").text("Results").hint(24).icon(icons::search()), skipto("/help").text("Get help")], menu, enter, hotkey: "alt+0")
+main![id: "main", tabindex: "-1", children]
+```
+
+| For | Settings |
+| :--- | :--- |
+| Where to | `to:` an id (`"main"` unless you say) or an address, `items:` ids, `("id", "Words")` pairs or `skipto("id").text().icon().hint()` |
+| Several | a bar, or `menu` for a list; `auto` shows only the places this page has |
+| Place | `left` `center` `right` `bottom` `wide`, `inline` (in the page once reached), `shown` (always there) |
+| Landing | a ring in your color, `quiet` turns it off; `offset:` room for a fixed header in pixels; `smooth` |
+| Appears | `motion:` `"slide"` `"pop"` `"fade"` `"unfold"` |
+| Keys | `enter` draws the key, `hotkey: "alt+0"` brings the link up from anywhere (it needs a held key) |
+| Tells you | `onskip: \|id\| …` |
+| Look | every color, look, size and corner, `neon` `aurora` `clay` `crystal`, `icon:` |
+| Words | `label:`, `lang:` (15 languages) |
+| Classes | `class:` `item_class:` |
+
+A skip link is a real link and some CSS, so it works before any code has loaded. Only `hotkey:` and `onskip:` need
+WebAssembly. Give the target `tabindex: "-1"`: then the keyboard focus itself lands there, and the ring shows each time.
+A parent with `transform` or `filter` holds a fixed link inside itself, so write it first in your layout.
+## Menubars
+
+```rust
+menubar!(barmenu!("File", item!("New", keys: "⌘N"), submenu!("Recent", item!("notes.txt"))), barmenu!("Edit", item!("Undo", keys: "⌘Z")))
+menubar!(letters, live, hotkey: "f10", barmenu!("File", item!("Save", keys: "mod+shift+s", onclick: move || save())), barmenu!("View", item!("Sidebar", switch: open.get(), onclick: move || open.flip())))
+menubar!(mac, search, title: "Notes.txt", edited, status: "Saving", busy, end: btn!("Share", sm), barmenu!("File", item!("Rename")), barmenu!("Edit", item!("Undo")))
+menubar!(items: [barset("File", [menurow("New").id("new"), menuline(), menurow("Quit").danger()]), barlink("Help", "/help")], onpick: move |id: String| run(id))
+```
+
+The menus are the browser's own popovers, so a plain bar opens with no WebAssembly. In a live page it behaves like a desktop bar:
+once one menu is open, moving the mouse opens its neighbours, ArrowLeft and ArrowRight walk from menu to menu, a letter jumps, and
+Tab leaves. A bar with many entries folds into one menu on a phone; `scroll` keeps it whole.
+
+`live` makes every shortcut in the menus work on the page. Shortcuts and letters wait while somebody types or a dialog is open. The
+browser still does its own thing for keys like `mod+s`, and some browsers keep a few Alt letters, so choose keys that are free. Do not
+write `live` on the items as well. A menu is not a permission: the server must check again.
+
+| | Words and settings |
+| :--- | :--- |
+| `menubar!` | `label:` `id:` `class:` `lang:`, `items:` with `barset` and `barlink`, `onpick:` |
+| Keyboard | `letters` (Alt and a letter), `live` (the shortcuts work), `typing` (with Ctrl or ⌘, even in a field), `hotkey:` (moves to the bar) |
+| Search | `search`, `placeholder:` `keys:` `remember:` |
+| App window | `title:` `edited` `status:` `busy` `start:` `end:` `full` |
+| Phone | folds by itself, `collapse` always folds, `scroll` never does |
+| Look | colors, `solid` `soft` `ghost` `outline` `raised` `glow` `glass` `gradient`, `xs` to `xl`, corners, `plain` |
+| Skins | `mac` `windows` `code` `neon` `terminal` `paper` `clay` `aurora` |
+| `barmenu!` | `icon:` `icon_only` `badge:` `letter:` `disabled` `href:`, `items:` `onpick:`, `open:`, `header:` `footer:` `trigger:` |
+| Its menu | `start` `center` `end` `top` `bottom`, `wide` `fit` `dense` `sheet` `stay`, `trigger_class:` `panel_class:` |
+| `barset(name, rows)` | `.icon()` `.icon_only()` `.letter()` `.badge()` `.disabled()` `.wide()` |
+## Mega menus
+
+```rust
+megamenu!("Products", megalink!("Analytics", "/analytics", icon: icons::chart_bar(), text: "See your traffic"), megalink!("Automation", "/automation"))
+megamenu!("Solutions", sheet, sets: [megaset("By team", [("Marketing", "/marketing"), ("Support", "/support")]), megaset("By size", [("Startups", "/startups")])])
+megamenu!("Docs", search, tabs: [megatab("Learn").items([("Guides", "/guides")]), megatab("Build").items([("Command line", "/cli")])])
+megamenu!("Acme", dim, brand: logo(), end: btn!("Sign in", sm), menus: [
+    megaentry("Products").items([megarow("Analytics", "/analytics").text("See your traffic")]).cards([megacard("Spring edition", "/spring").picture("/spring.avif")]),
+    megaentry("Pricing").href("/pricing"),
+])
+```
+
+One `megamenu!` is a button and a panel. The panel is the browser's own popover: it opens before the page is live, and Escape or a
+click outside closes it. With `menus:` it is a whole bar: one surface glides and resizes between the entries, waits while the pointer
+travels to a link, and on a phone the entries fold inside a sheet. The link of the current page is marked by itself; give `here:` to
+have the server mark it too.
+
+With `open:` or `by: "hover"` the panel is drawn in place, so a parent with a `transform` or a `filter` can cut it. A menu keeps a
+name and a state: in a loop or an `if`, put it in a component of its own. It does not remember which panel was open. `javascript:` and
+`data:` addresses are refused. A locked link is not a permission: the server must check again.
+
+| | Words and settings |
+| :--- | :--- |
+| `megamenu!` | `label:` `icon:` `trigger:`, `cols:` `featured:` `footer:`, `open:` `id:` `here:` `lang:` (15 languages) |
+| From data | `items:` with `megarow`, `sets:` with `megaset`, `tabs:` with `megatab`, `cards:` with `megacard`, `actions:` |
+| A whole bar | `menus:` with `megaentry`, `brand:` `end:`, `dim` `plain`, `onopen:` |
+| Place and form | `start` `center` `end`, `full` `sheet` `inline`, `by: "hover"` or `by: "click"` |
+| Search | `search` `placeholder:` `empty:` |
+| Tells you | `onpick:` the address of the link; `onopen:` the entry (with `menus:` or `open:`) |
+| Material | `glass` `aurora` `neon` `terminal` `paper` `clay` |
+| Classes | `class:` `trigger_class:` `panel_class:` `grid_class:` `featured_class:` |
+| `megalink!` | `icon:` `tile:` `icon_class:` `text:` `badge:` `end:`, `picture:` `alt:` `eyebrow:` `action:` `card`, `new` `external` `target:` `active` `current:` `disabled` `why:` |
+
 ## Codes and PINs
 
 ```rust
@@ -2750,7 +3128,7 @@ time, color) is the library's own styled panel with keyboard support. Nothing op
 | Feedback | `alert!` `errors!` `banner!` `callout!` `toast!` `toaster!` `progressbar!` `gauge!` `spinner!` `skeleton!` `empty!` `loader!` `readbar!` `result!` |
 | Overlays | `modal!` `drawer!` `confirm!` `pop!` `dropdown!` `item!` `submenu!` `menugroup!` `sep!` `menulabel!` `tip!` `hovercard!` `command!` `close!` `ctxmenu!` `inbox!` `notif!` `kbdhelp!` |
 | Overlays | `modal!` `drawer!` `confirm!` `pop!` `dropdown!` `item!` `sep!` `menulabel!` `tip!` `tipgroup!` `hovercard!` `command!` `close!` `ctxmenu!` `inbox!` `notif!` `kbdhelp!` |
-| Navigation | `tabs!` `accordion!` `fold!` `crumbs!` `pager!` `steps!` `navbar!` `navlink!` `sidebar!` `navgroup!` `tabbar!` `toc!` `skiplink!` `menubar!` `barmenu!` `megamenu!` `megalink!` |
+| Navigation | `tabs!` `accordion!` `fold!` `crumbs!` `pager!` `steps!` `navbar!` `navlink!` `navmenu!` `sidebar!` `navgroup!` `tabbar!` `toc!` `skiplink!` `menubar!` `barmenu!` `megamenu!` `megalink!` |
 | Layout | `stack!` `row!` `grid!` `container!` `center!` `spacer!` `ratio!` `hero!` `scroller!` `carousel!` `slide!` `appshell!` `split!` |
 | Sections | `block!` `cta!` `logos!` `faq!` `sitefooter!` `links!` `newsletter!` `member!` `team!` `bento!` `tile!` `compare!` `post!` `countdown!` `howto!` `contact!` `stats!` `quotes!` |
 | Commerce | `product!` `price!` `cartitem!` `checkout!` `variant!` `productshots!` `review!` `reviews!` `shipping!` `payment!` |

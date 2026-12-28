@@ -31,6 +31,8 @@ pub mod ctx;
 pub mod ctx_css;
 pub mod day;
 pub mod day_css;
+pub mod dock;
+pub mod dock_css;
 pub mod dot;
 pub mod dot_css;
 pub mod drawer;
@@ -50,6 +52,8 @@ pub mod film_css;
 pub mod flip;
 pub mod flow;
 pub mod flow_css;
+pub mod fold;
+pub mod fold_css;
 pub mod folk;
 pub mod folk_css;
 pub mod gallery;
@@ -73,12 +77,20 @@ pub mod list;
 pub mod list_css;
 pub mod load;
 pub mod load_css;
+pub mod pager;
+pub mod pager_css;
+pub mod mega;
+pub mod mega_css;
 pub mod menu;
 pub mod menu_css;
+pub mod menubar;
+pub mod menubar_css;
 pub mod month;
 pub mod month_css;
 pub mod modal;
 pub mod modal_css;
+pub mod navbar;
+pub mod navbar_css;
 pub mod one;
 pub mod outcome;
 pub mod outcome_css;
@@ -110,8 +122,12 @@ pub mod reader_css;
 pub mod sect;
 pub mod sect_css;
 pub mod seg;
+pub mod side;
+pub mod side_css;
 pub mod shine;
 pub mod shine_css;
+pub mod skip;
+pub mod skip_css;
 pub mod slide;
 pub mod slide_css;
 pub mod snip;
@@ -123,18 +139,26 @@ pub mod stat;
 pub mod stat_css;
 pub mod stay;
 pub mod stay_css;
+pub mod stepper;
+pub mod stepper_css;
 pub mod strip;
 pub mod strip_css;
 pub mod sure;
 pub mod sure_css;
+pub mod trail;
+pub mod trail_css;
 pub mod tip;
 pub mod tip_css;
+pub mod tabs;
+pub mod tabs_css;
 pub mod table;
 pub mod table_css;
 pub mod tag;
 pub mod tag_css;
 pub mod toast;
 pub mod toast_css;
+pub mod toc;
+pub mod toc_css;
 pub mod tree;
 pub mod tree_css;
 pub mod typer;
@@ -258,6 +282,12 @@ pub enum Act {
     Scenery(scenery::live::Deed),
     Modal(modal::live::Deed),
     Ctx(ctx::Deed),
+    Side(side::Deed),
+    Dock(dock::Deed),
+    Tabs(tabs::Deed),
+    Accord(fold::live::Deed),
+    Pager(pager::Deed),
+    Steps(stepper::Deed),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -345,6 +375,8 @@ pub struct Mind {
     pub boxed: lightbox::Mood,
     pub film: Option<Box<film::Seat>>,
     pub strip: strip::Mood,
+    pub pager: pager::Mood,
+    pub steps: stepper::Mood,
 }
 
 impl Mind {
@@ -602,6 +634,39 @@ impl Face<'_> {
     fn style<N>(&self, wants: &css::Wants, more: &str) -> Part<N> {
         part("style", "").add(Kid::Text(css::sheet(wants) + more))
     }
+}
+
+pub fn themed(css: &str) -> String {
+    const NIGHT: &str = "@media(prefers-color-scheme:dark){";
+    let mut out = String::with_capacity(css.len() * 2);
+    let mut rest = css;
+    while let Some(at) = rest.find(NIGHT) {
+        let body = &rest[at + NIGHT.len()..];
+        let Some(end) = closing(body) else { break };
+        let rules = &body[..end];
+        out.push_str(&rest[..at]);
+        if rules.contains(":root") || rules.contains("@keyframes") {
+            out.push_str(&rest[at..at + NIGHT.len() + end + 1]);
+        } else {
+            out.push_str(&format!("{NIGHT}:where(:root:not([data-theme=light])){{{rules}}}}}:where(:root[data-theme=dark]){{{rules}}}"));
+        }
+        rest = &body[end + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
+fn closing(body: &str) -> Option<usize> {
+    let mut depth = 0usize;
+    for (at, byte) in body.bytes().enumerate() {
+        match byte {
+            b'{' => depth += 1,
+            b'}' if depth == 0 => return Some(at),
+            b'}' => depth -= 1,
+            _ => {}
+        }
+    }
+    None
 }
 
 fn samples<N>() -> Part<N> {

@@ -45,6 +45,25 @@ macro_rules! __go {
     (@go $cb:ident Modal $p:ident $a:tt $b:tt $o:tt; swipe $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Modal $p $a $b $o swipe; $($($r)*)?) };
     (@go $cb:ident Modal $p:ident $a:tt $b:tt $o:tt; drag $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Modal $p $a $b $o drag; $($($r)*)?) };
     (@go $cb:ident Modal $p:ident $a:tt $b:tt $o:tt; read $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Modal $p $a $b $o read; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt [$($o:tt)*]; collapsed : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Sidebar $p $a $b [$($o)* {collapsed $v}]; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o items $crate::kit::side::SideRows(::std::vec![$(<$crate::SideItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; last : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o last $crate::kit::side::SideRows(::std::vec![$(<$crate::SideItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; spaces : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o spaces $crate::kit::side::SideRows(::std::vec![$(<$crate::SideItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; user_menu : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o user_menu $crate::kit::side::SideRows(::std::vec![$(<$crate::SideItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; onspace : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o onspace (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; onaction : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o onaction (::core::option::Option::Some($crate::kit::side::acted($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; oncollapse : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o oncollapse (::core::option::Option::Some($crate::kit::tick::ticker($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; onresize : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o onresize (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; onpins : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Sidebar $p $a $b $o onpins (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; remember : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o remember $v; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; hotkey : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o hotkey $v; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; find_key : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o find_key $v; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; recent : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o recent $v; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; pinned : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Sidebar $p $a $b $o pinned $v; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; resize $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Sidebar $p $a $b $o resize; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; search $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Sidebar $p $a $b $o search; $($($r)*)?) };
+    (@go $cb:ident Sidebar $p:ident $a:tt $b:tt $o:tt; pins $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Sidebar $p $a $b $o pins; $($($r)*)?) };
     (@go $cb:ident Drawer $p:ident $a:tt $b:tt [$($o:tt)*]; open : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Drawer $p $a $b [$($o)* {open $v}]; $($($r)*)?) };
     (@go $cb:ident Drawer $p:ident $a:tt $b:tt [$($o:tt)*]; at : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Drawer $p $a $b [$($o)* {at $v}]; $($($r)*)?) };
     (@go $cb:ident Drawer $p:ident $a:tt $b:tt $o:tt; error : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Drawer $p $a $b $o error ($crate::Maybe::maybe($v)); $($($r)*)?) };
@@ -204,12 +223,65 @@ macro_rules! __go {
     (@go $cb:ident Pop $p:ident $a:tt $b:tt $o:tt; feedback $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Pop $p $a $b $o feedback; $($($r)*)?) };
     (@go $cb:ident Pop $p:ident $a:tt $b:tt $o:tt; calc $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Pop $p $a $b $o calc; $($($r)*)?) };
     (@go $cb:ident Pop $p:ident $a:tt $b:tt $o:tt; emojis $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Pop $p $a $b $o emojis; $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => {{
+        $p.items = ::core::option::Option::Some($crate::NavItems(::std::vec![$(<$crate::NavItem as ::core::convert::From<_>>::from($v)),*]));
+        $crate::__go!(@go $cb Navbar $p $a $b $o; $($($r)*)?)
+    }};
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Navbar $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; onclose : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Navbar $p $a $b $o onclose (::core::option::Option::Some($crate::kit::sect::runner($v))); $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; remember : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Navbar $p $a $b $o remember $v; $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; closable $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Navbar $p $a $b $o closable; $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; hide $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Navbar $p $a $b $o hide; $($($r)*)?) };
+    (@go $cb:ident Navbar $p:ident $a:tt $b:tt $o:tt; keys $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Navbar $p $a $b $o keys; $($($r)*)?) };
+    (@go $cb:ident Dropdown $p:ident $a:tt $b:tt [$($o:tt)*]; open : $v:expr$(, $($r:tt)*)?) => { $crate::__go!(@go $cb Dropdown $p $a $b [$($o)* {open $v}]; $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Tabs $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; onclose : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Tabs $p $a $b $o onclose (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; onadd : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Tabs $p $a $b $o onadd (::core::option::Option::Some($crate::kit::sect::runner($v))); $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Tabs $p $a $b $o items $crate::TabItems(::std::vec![$(<$crate::TabItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Tabbar $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Tabbar $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Tabbar $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Tabbar $p $a $b $o items $crate::TabItems(::std::vec![$(<$crate::TabItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Tabbar $p:ident $a:tt $b:tt $o:tt; actions : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Tabbar $p $a $b $o actions $crate::TabItems(::std::vec![$(<$crate::TabItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => {{
+        $p.items = ::core::option::Option::Some($crate::CrumbSet(::std::vec![$(<$crate::CrumbItem as ::core::convert::From<_>>::from($v)),*]));
+        $crate::__go!(@go $cb Crumbs $p $a $b $o; $($($r)*)?)
+    }};
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => {{
+        $p.onpick = ::core::option::Option::Some($crate::kit::entry::teller($v));
+        $crate::__go!(@go $cb Crumbs $p $a $b $o; $($($r)*)?)
+    }};
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; onpath : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Crumbs $p $a $b $o onpath (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; copy : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Crumbs $p $a $b $o copy $v; $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; copy $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Crumbs $p $a $b $o copy; $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; edit $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Crumbs $p $a $b $o edit; $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; here $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Crumbs $p $a $b $o here; $($($r)*)?) };
+    (@go $cb:ident Crumbs $p:ident $a:tt $b:tt $o:tt; keys $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Crumbs $p $a $b $o keys; $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt [$($o:tt)*]; open : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Dropdown $p $a $b [$($o)* {open $v}]; $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Dropdown $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Dropdown $p $a $b $o items $crate::kit::menu::MenuRows(::std::vec![$(<$crate::MenuRow as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt $o:tt; items : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Dropdown $p $a $b $o items $v; $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt $o:tt; by : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Dropdown $p $a $b $o by $v; $($($r)*)?) };
     (@go $cb:ident Dropdown $p:ident $a:tt $b:tt $o:tt; search $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Dropdown $p $a $b $o search; $($($r)*)?) };
+    (@go $cb:ident Barmenu $p:ident $a:tt $b:tt [$($o:tt)*]; open : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Barmenu $p $a $b [$($o)* {open $v}]; $($($r)*)?) };
+    (@go $cb:ident Barmenu $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Barmenu $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Barmenu $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Barmenu $p $a $b $o items $crate::kit::menu::MenuRows(::std::vec![$(<$crate::MenuRow as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Barmenu $p:ident $a:tt $b:tt $o:tt; items : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Barmenu $p $a $b $o items $v; $($($r)*)?) };
+    (@go $cb:ident Menubar $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Menubar $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Menubar $p:ident $a:tt $b:tt $o:tt; items : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Menubar $p $a $b $o items $v; $($($r)*)?) };
+    (@go $cb:ident Menubar $p:ident $a:tt $b:tt $o:tt; search $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Menubar $p $a $b $o search; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt [$($o:tt)*]; open : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@go $cb Megamenu $p $a $b [$($o)* {open $v}]; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Megamenu $p $a $b $o onpick (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; onopen : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Megamenu $p $a $b $o onopen (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o items $crate::MegaRows(::std::vec![$(<$crate::MegaRow as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; items : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o items $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; cards : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o cards $crate::MegaRows(::std::vec![$(<$crate::MegaRow as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; cards : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o cards $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; actions : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o actions $crate::MegaRows(::std::vec![$(<$crate::MegaRow as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; actions : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o actions $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; sets : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o sets $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; tabs : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o tabs $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; menus : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o menus $crate::MegaEntries::<Node>(::std::vec![$(<$crate::MegaEntry<Node> as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; menus : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Megamenu $p $a $b $o menus $v; $($($r)*)?) };
+    (@go $cb:ident Megamenu $p:ident $a:tt $b:tt $o:tt; search $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Megamenu $p $a $b $o search; $($($r)*)?) };
     (@go $cb:ident MenuItem $p:ident $a:tt $b:tt $o:tt; ask : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb MenuItem $p $a $b $o ask $v; $($($r)*)?) };
     (@go $cb:ident MenuItem $p:ident $a:tt $b:tt $o:tt; ask $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb MenuItem $p $a $b $o ask; $($($r)*)?) };
     (@go $cb:ident MenuItem $p:ident $a:tt $b:tt $o:tt; live $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb MenuItem $p $a $b $o live; $($($r)*)?) };
@@ -451,6 +523,22 @@ macro_rules! __go {
     (@go $cb:ident Callout $p:ident $a:tt $b:tt $o:tt; oncheck : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Callout $p $a $b $o oncheck (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
     (@go $cb:ident Callout $p:ident $a:tt $b:tt $o:tt; remember : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Callout $p $a $b $o remember $v; $($($r)*)?) };
     (@go $cb:ident Callout $p:ident $a:tt $b:tt $o:tt; copy $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Callout $p $a $b $o copy; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => {{
+        $p.items = ::core::option::Option::Some($crate::FoldRows(::std::vec![$(<$crate::FoldRow<Node> as ::core::convert::From<_>>::from($v)),*]));
+        $crate::__go!(@go $cb Accordion $p $a $b $o; $($($r)*)?)
+    }};
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; done : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Accordion $p $a $b $o done ({ let __ticks = $v; ::core::option::Option::Some($crate::kit::fold::live::tied(move || __ticks.get(), move |__new| __ticks.set(__new))) }); $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Accordion $p $a $b $o change (::core::option::Option::Some($crate::kit::many::lister($v))); $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; ondone : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Accordion $p $a $b $o ondone (::core::option::Option::Some($crate::kit::many::lister($v))); $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; onopen : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Accordion $p $a $b $o onopen (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; onvote : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Accordion $p $a $b $o onvote (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; remember : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Accordion $p $a $b $o remember $v; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; show : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Accordion $p $a $b $o show $v; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; search $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Accordion $p $a $b $o search; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; expand $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Accordion $p $a $b $o expand; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; checklist $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Accordion $p $a $b $o checklist; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; helpful $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Accordion $p $a $b $o helpful; $($($r)*)?) };
+    (@go $cb:ident Accordion $p:ident $a:tt $b:tt $o:tt; arrows $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Accordion $p $a $b $o arrows; $($($r)*)?) };
     (@bell $cb:ident $P:ident $p:ident $a:tt $b:tt $o:tt $k:ident $v:expr; $($r:tt)*) => {{
         $p.$k = ::core::option::Option::Some($crate::kit::sect::runner($v));
         $crate::__go!(@go $cb $P $p $a $b $o; $($r)*)
@@ -630,6 +718,17 @@ macro_rules! __go {
     (@go $cb:ident StatSet $p:ident $a:tt $b:tt $o:tt; metrics : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb StatSet $p $a $b $o metrics $crate::kit::stat::set::Metrics(::std::vec![$(<$crate::Metric as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
     (@go $cb:ident StatSet $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb StatSet $p $a $b $o change (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident StatSet $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb StatSet $p $a $b $o $w; $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o items (::core::option::Option::Some($crate::StepItems(::std::vec![$(<$crate::StepFull<Node> as ::core::convert::From<_>>::from($v)),*]))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; error : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o error ($crate::Maybe::maybe($v)); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; check : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o check (::core::option::Option::Some($crate::kit::sect::judge($v))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o change (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; onnext : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o onnext (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; onskip : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o onskip (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; onfinish : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Steps $p $a $b $o onfinish (::core::option::Option::Some($crate::kit::sect::runner($v))); $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; remember : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Steps $p $a $b $o remember $v; $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; clickable $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Steps $p $a $b $o clickable; $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; linear $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Steps $p $a $b $o linear; $($($r)*)?) };
+    (@go $cb:ident Steps $p:ident $a:tt $b:tt $o:tt; wizard $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Steps $p $a $b $o wizard; $($($r)*)?) };
     (@go $cb:ident Timeline $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Timeline $p $a $b $o items (::core::option::Option::Some($crate::kit::line::Lines(::std::vec![$(<$crate::kit::line::Filled<Node> as ::core::convert::From<_>>::from($v)),*]))); $($($r)*)?) };
     (@go $cb:ident Timeline $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Timeline $p $a $b $o change (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident Timeline $p:ident $a:tt $b:tt $o:tt; filter : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Timeline $p $a $b $o filter $v; $($($r)*)?) };
@@ -1559,6 +1658,34 @@ macro_rules! __go {
     (@go $cb:ident Listing $p:ident $a:tt $b:tt $o:tt; error : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Listing $p $a $b $o error ($crate::Maybe::maybe($v)); $($($r)*)?) };
     (@go $cb:ident Listing $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Listing $p $a $b $o $k $v; $($($r)*)?) };
     (@go $cb:ident Listing $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Listing $p $a $b $o $w; $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Pager $p $a $b $o items $crate::kit::pager::item::PageItems(::std::vec![$(<$crate::PageItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; bind_size : $v:expr $(, $($r:tt)*)?) => {{
+        let __size = $v;
+        $crate::__go!(@keep $cb Pager $p $a $b $o tie (::core::option::Option::Some($crate::kit::pager::tied(__size.get(), move |__new| __size.set(__new)))); $($($r)*)?)
+    }};
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; before : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o before ($crate::Maybe::maybe($v)); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; after : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o after ($crate::Maybe::maybe($v)); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; failed : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o failed ($crate::Maybe::maybe($v)); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o change (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; onsize : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o onsize (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; onturn : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o onturn (::core::option::Option::Some($crate::kit::sect::bell($v))); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; onmore : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o onmore (::core::option::Option::Some($crate::kit::sect::runner($v))); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; onretry : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Pager $p $a $b $o onretry (::core::option::Option::Some($crate::kit::sect::runner($v))); $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Pager $p $a $b $o $k $v; $($($r)*)?) };
+    (@go $cb:ident Pager $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Pager $p $a $b $o $w; $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o items $crate::kit::toc::TocItems(::std::vec![$(<$crate::TocItem as ::core::convert::From<_>>::from($v)),*]); $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; markdown : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o items $crate::kit::toc::TocItems::markdown($v); $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; from : $v:expr $(, $($r:tt)*)?) => {{
+        let mut __outline = $crate::kit::prose::Outline::default();
+        let (__story, __marks): (&mut Node, bool) = ($v, false);
+        $crate::__name_heads!(::core::slice::from_mut(__story), __outline, __marks);
+        $crate::__go!(@note $cb Toc $p $a $b $o items $crate::kit::toc::TocItems::heads(__outline.heads); $($($r)*)?)
+    }};
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; onpart : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o onpart $crate::kit::sect::bell($v); $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; onread : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o onread $crate::kit::sect::bell($v); $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; onpick : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o onpick $crate::kit::sect::bell($v); $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Toc $p $a $b $o $k $v; $($($r)*)?) };
+    (@go $cb:ident Toc $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Toc $p $a $b $o $w; $($($r)*)?) };
     (@go $cb:ident Player $p:ident $a:tt $b:tt $o:tt; ontime : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Player $p $a $b $o ontime (::core::option::Option::Some($crate::kit::film::tells($v))); $($($r)*)?) };
     (@go $cb:ident Player $p:ident $a:tt $b:tt $o:tt; onseek : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Player $p $a $b $o onseek (::core::option::Option::Some($crate::kit::film::tells($v))); $($($r)*)?) };
     (@go $cb:ident Player $p:ident $a:tt $b:tt $o:tt; onspeed : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Player $p $a $b $o onspeed (::core::option::Option::Some($crate::kit::film::tells($v))); $($($r)*)?) };
@@ -1628,6 +1755,12 @@ macro_rules! __go {
     (@go $cb:ident Tip $p:ident $a:tt $b:tt $o:tt; follow $(, $($r:tt)*)?) => { $crate::__go!(@mark $cb Tip $p $a $b $o follow; $($($r)*)?) };
     (@go $cb:ident Tip $p:ident $a:tt $b:tt $o:tt; follow_x $(, $($r:tt)*)?) => { $crate::__go!(@mark $cb Tip $p $a $b $o follow_x; $($($r)*)?) };
     (@go $cb:ident Tip $p:ident $a:tt $b:tt $o:tt; follow_y $(, $($r:tt)*)?) => { $crate::__go!(@mark $cb Tip $p $a $b $o follow_y; $($($r)*)?) };
+    (@go $cb:ident Skiplink $p:ident $a:tt $b:tt $o:tt; items : [$($v:expr),* $(,)?] $(, $($r:tt)*)?) => {{
+        $p.items = ::core::option::Option::Some($crate::SkipItems(::std::vec![$(<$crate::SkipItem as ::core::convert::From<_>>::from($v)),*]));
+        $crate::__go!(@go $cb Skiplink $p $a $b $o; $($($r)*)?)
+    }};
+    (@go $cb:ident Skiplink $p:ident $a:tt $b:tt $o:tt; hotkey : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Skiplink $p $a $b $o hotkey $v; $($($r)*)?) };
+    (@go $cb:ident Skiplink $p:ident $a:tt $b:tt $o:tt; onskip : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Skiplink $p $a $b $o onskip (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; change : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Radios $p $a $b $o change (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; made : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Radios $p $a $b $o made (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; retry : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Radios $p $a $b $o retry (::core::option::Option::Some($crate::kit::entry::teller($v))); $($($r)*)?) };
@@ -1635,6 +1768,10 @@ macro_rules! __go {
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; failed : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@keep $cb Radios $p $a $b $o failed ($crate::Maybe::maybe($v)); $($($r)*)?) };
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Radios $p $a $b $o $k $v; $($($r)*)?) };
     (@go $cb:ident Radios $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Radios $p $a $b $o $w; $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Tabs $p $a $b $o $k $v; $($($r)*)?) };
+    (@go $cb:ident Tabs $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Tabs $p $a $b $o $w; $($($r)*)?) };
+    (@go $cb:ident Tabbar $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Tabbar $p $a $b $o $k $v; $($($r)*)?) };
+    (@go $cb:ident Tabbar $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Tabbar $p $a $b $o $w; $($($r)*)?) };
     (@go $cb:ident Drawer $p:ident $a:tt $b:tt $o:tt; $k:ident : $v:expr $(, $($r:tt)*)?) => { $crate::__go!(@note $cb Drawer $p $a $b $o $k $v; $($($r)*)?) };
     (@go $cb:ident Drawer $p:ident $a:tt $b:tt $o:tt; $w:ident $(, $($r:tt)*)?) => { $crate::__go!(@word_in $cb Drawer $p $a $b $o $w; $($($r)*)?) };
     (@keep $cb:ident $P:ident $p:ident $a:tt $b:tt [$($o:tt)*] $k:ident ($v:expr); $($r:tt)*) => {{

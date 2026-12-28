@@ -171,7 +171,7 @@ fn keyboard(page: &Page, found: &mut Vec<String>) {
         let native = (INTERACTIVE.contains(&element.tag.as_str()) && (element.tag != "a" || element.has("href"))) && element.attr("type") != Some("hidden");
         let reachable = (native && tabindex.is_none_or(|value| value >= 0) && !element.has("disabled")) || tabindex.is_some_and(|value| value >= 0);
         let class = element.attr("class").unwrap_or_default();
-        if reachable && page.hidden(at) && !element.has("hidden") && !class.split_whitespace().any(|word| word == "hidden") {
+        if reachable && page.hidden(at) && !page.inert(at) && !element.has("hidden") &&!class.split_whitespace().any(|word| word == "hidden") {
             found.push(format!("focusable but hidden from screen readers: {}", element.describe()));
         }
         if matches!(element.role(), "button" | "link" | "checkbox" | "switch" | "slider" | "combobox") && !native && tabindex.is_none() {
