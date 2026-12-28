@@ -133,4 +133,4 @@ users = ["pick", "removable", "roles", "search", "sort"]
 unsafe_code = "forbid"
 
 [dependencies]
-otttter-icon = "0.1.5"
+otttter-icon = "0.1.6"
